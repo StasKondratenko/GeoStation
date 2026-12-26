@@ -17,5 +17,10 @@ namespace GeoStation.Client.Features.Map.Pages {
                 }
             }
         };
+
+        void HandleLogout() {
+
+
+        }
     }
 }

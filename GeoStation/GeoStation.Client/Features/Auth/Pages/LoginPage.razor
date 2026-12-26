@@ -9,6 +9,13 @@
                     @(isRegisterMode ? "Create an account" : "Sign in to your account")
                 </h3>
 
+                @if (!string.IsNullOrEmpty(errorMessage)) {
+                    <div class="alert alert-danger border-0 bg-danger bg-opacity-10 text-danger rounded-3 py-2 px-3 mb-4 small d-flex align-items-center" role="alert">
+                        <span class="me-2">⚠️</span>
+                        <div>@errorMessage</div>
+                    </div>
+                }
+
                 <form @onsubmit="HandleSubmit">
                     <!-- Поле Email -->
                     <div class="mb-3">

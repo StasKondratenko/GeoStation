@@ -1,6 +1,21 @@
 ﻿@page "/"
 
 <div>
+    <AuthorizeView>
+        <Authorized>
+            <button @onclick="HandleLogout" 
+                    style="z-index: 1000;" 
+                    class="btn btn-outline-danger bg-white px-3 py-1 rounded-3 fw-semibold position-absolute top-0 end-0 m-3 d-flex align-items-center gap-2">
+                Logout
+            </button>
+        </Authorized>
+        <NotAuthorized>
+                <NavLink href="/login" style="z-index: 1000;" class="btn btn-primary px-3 py-1 rounded-3 fw-semibold position-absolute top-0 end-0 m-3 d-flex align-items-center gap-2">
+                    Login
+                </NavLink>
+        </NotAuthorized>
+    </AuthorizeView>
+
     <NavLink href="/login" style="z-index: 1000;" class="btn btn-primary px-3 py-1 rounded-3 fw-semibold position-absolute top-0 end-0 m-3 d-flex align-items-center gap-2">
         Login
     </NavLink>
