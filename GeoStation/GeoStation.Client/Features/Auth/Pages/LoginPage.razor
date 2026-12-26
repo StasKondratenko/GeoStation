@@ -1,0 +1,106 @@
+﻿@page "/login"
+<div class="container-fluid min-vh-100 d-flex align-items-center bg-white">
+    <div class="row w-100 g-0">
+        
+        <div class="col-12 col-lg-6 d-flex flex-column justify-content-center align-items-center p-4 p-md-5 position-relative">
+    
+            <div class="w-100" style="max-width: 380px;">
+                <h3 class="fw-bold mb-4 text-center">
+                    @(isRegisterMode ? "Create an account" : "Sign in to your account")
+                </h3>
+
+                <form @onsubmit="HandleSubmit">
+                    <!-- Поле Email -->
+                    <div class="mb-3">
+                        <input type="email"
+                               @bind="@email"
+                               class="form-control form-control-lg bg-light border-0 fs-6 py-3 px-3"
+                               placeholder="Enter your email address *"
+                               required>
+                    </div>
+
+                    <!-- Поле Password -->
+                    <div class="@(isRegisterMode ? "mb-3" : "mb-2")">
+                        <input type="password"
+                               @bind="@password"
+                               class="form-control form-control-lg bg-light border-0 fs-6 py-3 px-3"
+                               placeholder="@(isRegisterMode ? "Create a password *" : "Enter your password *")"
+                               required>
+                    </div>
+
+                    @if (isRegisterMode) {
+                        <!-- Третье поле: Подтверждение пароля (только при регистрации) -->
+                        <div class="mb-4">
+                            <input type="password"
+                                   @bind="@repeatPassword"
+                                   class="form-control form-control-lg bg-light border-0 fs-6 py-3 px-3"
+                                   placeholder="Confirm your password *"
+                                   required>
+                        </div>
+                    } else {
+                        <!-- Ссылка "Забыли пароль?" (только при входе) -->
+                        <div class="text-end mb-4">
+                            <a href="#" class="text-primary text-decoration-none small">Forgot password?</a>
+                        </div>
+                    }
+
+                    <!-- Главная кнопка -->
+                    <button type="submit" class="btn btn-primary w-100 py-3 fw-semibold rounded-3 mb-4">
+                        @(isRegisterMode ? "Sign Up" : "Sign In")
+                    </button>
+
+                    <!-- Переключатель режима Вход / Регистрация -->
+                    <div class="text-center small text-muted mb-4">
+                        @if (isRegisterMode) {
+                            <span>Already have an account? </span>
+                            <button type="button" @onclick="ToggleMode" class="btn btn-link p-0 text-primary text-decoration-none fw-medium small align-baseline">
+                                Sign in!
+                            </button>
+                        } else {
+                            <span>Don't have an account? </span>
+                            <button type="button" @onclick="ToggleMode" class="btn btn-link p-0 text-primary text-decoration-none fw-medium small align-baseline">
+                                Sign up now!
+                            </button>
+                        }
+                    </div>
+
+                    <!-- Разделитель "or" -->
+                    <div class="d-flex align-items-center mb-4">
+                        <hr class="flex-grow-1 text-secondary opacity-25 m-0">
+                        <span class="px-3 small text-muted text-lowercase">or</span>
+                        <hr class="flex-grow-1 text-secondary opacity-25 m-0">
+                    </div>
+
+                    <!-- Контейнер для кнопки Google -->
+                    <div id="google-btn-container" class="d-flex justify-content-center w-100"></div>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-6 p-3 p-md-4 d-none d-lg-block">
+            <div class="h-100 w-100 rounded-5 d-flex flex-column justify-content-between align-items-center text-white p-5"
+                 style="min-height: calc(100vh - 3rem); background: linear-gradient(145deg, #005bb5 0%, #00357a 100%);">
+
+                <div></div>
+
+                <div class="text-center">
+                    <div class="bg-warning text-primary fw-bold px-4 py-2 rounded-3 d-inline-block mb-3 fs-3">
+                        Geo Station
+                    </div>
+                    <h4 class="fw-normal tracking-wide">YOU DRIVE, WE DRIVE.</h4>
+                </div>
+
+                <div class="text-center small opacity-75">
+                    <div class="mb-1">
+                        <a href="#" class="text-white text-decoration-none me-3">Privacy Policy</a>
+                        <a href="#" class="text-white text-decoration-none">Legal Notice</a>
+                    </div>
+                    <div>© 2026 All rights reserved</div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+

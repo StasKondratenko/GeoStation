@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="GeoStation.Shared/GeoStation.Shared.csproj" Id="253dd67d-c922-4de4-b6f5-758d9e7e48ea" />
+  <Project Path="GeoStation/GeoStation.Client/GeoStation.Client.csproj" />
+  <Project Path="GeoStation/GeoStation/GeoStation.csproj" />
+</Solution>
