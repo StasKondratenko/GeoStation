@@ -2,6 +2,8 @@
 using GeoStation.Shared.DTOs.Auth;
 using GeoStation.Shared.DTOs.Shared;
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Authorization;
+using Microsoft.JSInterop;
 using static System.Net.WebRequestMethods;
 
 namespace GeoStation.Client.Features.Auth.Pages {
@@ -11,6 +13,10 @@ namespace GeoStation.Client.Features.Auth.Pages {
         private HttpClient Http { get; set; } = default!;
         [Inject]
         private NavigationManager Navigation { get; set; } = default!;
+        [Inject]
+        ILocalStorageService? LocalStorage { get; set; }
+        [Inject]
+        AuthenticationStateProvider? AuthStateProvider { get; set; }
         string password = string.Empty;
         string repeatPassword = string.Empty;
         string email = string.Empty;
@@ -42,7 +48,14 @@ namespace GeoStation.Client.Features.Auth.Pages {
                 }
 
                 if (response.IsSuccessStatusCode) {
-                    Navigation.NavigateTo("/");
+                    var result = await response.Content.ReadFromJsonAsync<AuthResponse>();
+
+                    if (result != null && !string.IsNullOrEmpty(result?.Token)) {
+                        await LocalStorage.SetItemAsync("authToken", result.Token);
+                        await LocalStorage.SetItemAsync("userProfile", result.User);
+                        ((CustomAuthStateProvider)AuthStateProvider).NotifyUserAuthentication(result.Token);
+                        Navigation.NavigateTo("/");
+                    }
                 } else {
                     var content = await response.Content.ReadAsStringAsync();
 
@@ -62,8 +75,6 @@ namespace GeoStation.Client.Features.Auth.Pages {
                         errorMessage = $"Request failed with status {(int)response.StatusCode} ({response.ReasonPhrase}).";
                     }
                 }
-
-
 
             } catch(Exception ex) {
                 Console.WriteLine($"Error: {ex.Message}");

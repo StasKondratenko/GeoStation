@@ -3,11 +3,17 @@
 <div>
     <AuthorizeView>
         <Authorized>
-            <button @onclick="HandleLogout" 
-                    style="z-index: 1000;" 
-                    class="btn btn-outline-danger bg-white px-3 py-1 rounded-3 fw-semibold position-absolute top-0 end-0 m-3 d-flex align-items-center gap-2">
-                Logout
-            </button>
+            <div style="z-index: 1000;" class="position-absolute top-0 end-0 m-3 d-flex align-items-center gap-2">
+                @if (!string.IsNullOrEmpty(userEmail)) {
+                    <span class="bg-white px-3 py-1 rounded-3 border fw-medium text-dark shadow-sm">
+                        @userEmail
+                    </span>
+                }
+                <button @onclick="HandleLogout"
+                        class="btn btn-outline-danger bg-white px-3 py-1 rounded-3 fw-semibold d-flex align-items-center gap-2">
+                    Logout
+                </button>
+            </div>
         </Authorized>
         <NotAuthorized>
                 <NavLink href="/login" style="z-index: 1000;" class="btn btn-primary px-3 py-1 rounded-3 fw-semibold position-absolute top-0 end-0 m-3 d-flex align-items-center gap-2">
@@ -16,9 +22,6 @@
         </NotAuthorized>
     </AuthorizeView>
 
-    <NavLink href="/login" style="z-index: 1000;" class="btn btn-primary px-3 py-1 rounded-3 fw-semibold position-absolute top-0 end-0 m-3 d-flex align-items-center gap-2">
-        Login
-    </NavLink>
     <RealTimeMap Parameters="@loadParameters" height="100vh" width="100%" />
 </div>
 

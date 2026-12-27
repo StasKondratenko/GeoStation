@@ -12,6 +12,7 @@
     <ProjectReference Include="..\..\GeoStation.Shared\GeoStation.Shared.csproj" />
     <ProjectReference Include="..\GeoStation.Client\GeoStation.Client.csproj" />
     <PackageReference Include="BCrypt.Net-Next" Version="4.2.0" />
+    <PackageReference Include="Blazor.LocalStorage" Version="10.1.0" />
     <PackageReference Include="Google.Apis.Auth" Version="1.80.0" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="11.0.1" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="11.0.1" />
