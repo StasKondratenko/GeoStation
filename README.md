@@ -4,7 +4,7 @@
 GeoStation
 
 GeoStation is a full-stack web application designed for real-time monitoring, management, and booking of stations on an interactive map. Built with a clean feature-based architecture, it provides seamless authentication and live spatial data visualization.
-🌐 Live Demo: https://your-app-name.azurewebsites.net](https://geostation-erbye9f2bpc5e8gr.polandcentral-01.azurewebsites.net
+🌐 Live Demo: https://geostation-erbye9f2bpc5e8gr.polandcentral-01.azurewebsites.net
 
 🚀 Features
 
