@@ -1,5 +1,18 @@
 ﻿@page "/login"
+@using GeoStation.Client.Shared
+@using Microsoft.AspNetCore.Authorization
+@attribute [AllowAnonymous]
+@inherits JsComponentBase<LoginPage>
+
 <div class="container-fluid min-vh-100 d-flex align-items-center bg-white">
+    <script>
+        window.handleGoogleCredentialResponse = (response) => {
+            if (window.blazorLoginHelper) {
+                window.blazorLoginHelper.invokeMethodAsync('OnGoogleLoginSuccess', response.credential);
+            }
+        };
+    </script>
+    <script src="https://accounts.google.com/gsi/client"></script>
     <div class="row w-100 g-0">
         
         <div class="col-12 col-lg-6 d-flex flex-column justify-content-center align-items-center p-4 p-md-5 position-relative">
@@ -77,10 +90,25 @@
                         <span class="px-3 small text-muted text-lowercase">or</span>
                         <hr class="flex-grow-1 text-secondary opacity-25 m-0">
                     </div>
-
-                    <!-- Контейнер для кнопки Google -->
-                    <div id="google-btn-container" class="d-flex justify-content-center w-100"></div>
                 </form>
+                <div class="w-100 d-flex justify-content-center" style="min-height: 44px;">
+                    <div id="g_id_onload"
+                         data-client_id="@GoogleClientId"
+                         data-ux_mode="popup"
+                         data-callback="handleGoogleCredentialResponse"
+                         data-auto_prompt="false">
+                    </div>
+                    <div class="g_id_signin"
+                         data-type="standard"
+                         data-size="large"
+                         data-theme="outline"
+                         data-text="continue_with"
+                         data-shape="rectangular"
+                         data-logo_alignment="left"
+                         data-width="380">
+                    </div>
+                </div>
+
             </div>
         </div>
 

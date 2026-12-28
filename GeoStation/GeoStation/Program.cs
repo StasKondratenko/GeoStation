@@ -17,6 +17,10 @@ builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddLocalStorageServices();
 
 var app = builder.Build();
+app.Use(async (context, next) => {
+    context.Response.Headers["Cross-Origin-Opener-Policy"] = "same-origin-allow-popups";
+    await next();
+});
 app.MapControllers();
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment()) {
